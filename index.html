@@ -159,9 +159,8 @@
   .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); animation: ping 1.8s var(--ease) infinite; }
   @keyframes ping { 75%, 100% { transform: scale(2.8); opacity: 0; } }
-  .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(52px, 11vw, 148px); line-height: .92; letter-spacing: -.045em; margin: 26px 0 28px; }
-  .hero h1 .line { display: block; overflow: hidden; padding-bottom: .1em; }
-  .ch { display: inline-block; transform: translateY(110%) rotate(8deg); opacity: 0; filter: blur(8px); transition: transform 1s var(--ease), opacity 1s var(--ease), filter 1s var(--ease); }
+  .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 8vw, 104px); line-height: 1; letter-spacing: -.04em; margin: 26px 0 30px; }
+  .hero h1 .line { display: inline-block; vertical-align: top; overflow: hidden; padding-bottom: .1em; white-space: nowrap; }  .ch { display: inline-block; transform: translateY(110%) rotate(8deg); opacity: 0; filter: blur(8px); transition: transform 1s var(--ease), opacity 1s var(--ease), filter 1s var(--ease); }
   body.ready .ch { transform: none; opacity: 1; filter: none; }
   .line2 .inner { display: inline-block; clip-path: inset(0 100% 0 0); transition: clip-path 1.4s var(--ease) .7s; }
   body.ready .line2 .inner { clip-path: inset(0 0 0 0); }
