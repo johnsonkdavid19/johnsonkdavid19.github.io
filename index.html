@@ -331,6 +331,39 @@
   .tag { font-family: var(--mono); font-size: 12px; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border); color: var(--muted); background: color-mix(in srgb, var(--bg-2) 70%, transparent); transition: all .3s; }
   .tag:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
 
+  /* ============ PROJECTS ============ */
+  .card.proj { padding: 0; }
+  .proj-main { display: grid; grid-template-columns: 1.08fr .92fr; }
+  .proj-copy { padding: 38px; }
+  .proj-kicker { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); padding: 5px 13px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+  .proj h3 { font-family: var(--display); font-size: clamp(26px, 3vw, 36px); letter-spacing: -.03em; line-height: 1.1; margin-top: 16px; }
+  .proj-lead { color: var(--muted); font-size: 16px; margin-top: 14px; }
+  .proj-lead strong { color: var(--text); font-weight: 600; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 26px; counter-reset: step; }
+  .flow .step { position: relative; border: 1px solid var(--border); border-radius: 14px; padding: 14px 14px 13px; font-size: 13.5px; line-height: 1.45; color: var(--muted); background: color-mix(in srgb, var(--bg-2) 70%, transparent); transition: border-color .3s, transform .3s; }
+  .flow .step:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .flow .step b { display: block; font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--accent); margin-bottom: 6px; }
+  .flow .step b::before { counter-increment: step; content: "0" counter(step) " · "; color: var(--muted); }
+  .chat-pane { background: var(--term-bg); border-left: 1px solid var(--border); padding: 30px 26px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; color: #c9d6e2; }
+  .chat-pane .term-bar { padding: 0 0 14px; margin: 0 0 4px; }
+  .msg { max-width: 94%; padding: 13px 15px; border-radius: 14px; line-height: 1.55; }
+  .msg .who { display: block; font-family: var(--mono); font-size: 11px; color: #6b7f90; margin-bottom: 5px; }
+  .msg.q { align-self: flex-end; background: rgba(56, 189, 248, .12); border: 1px solid rgba(56, 189, 248, .26); border-bottom-right-radius: 4px; }
+  .msg.a { align-self: flex-start; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .09); border-bottom-left-radius: 4px; }
+  .msg ul { list-style: none; margin-top: 8px; display: grid; gap: 4px; }
+  .msg li { position: relative; padding-left: 16px; color: #aebdcc; }
+  .msg li::before { content: "›"; position: absolute; left: 3px; color: #2dd4bf; }
+  .verdict { display: inline-block; font-family: var(--mono); font-weight: 700; font-size: 12px; padding: 3px 9px; border-radius: 6px; background: rgba(248, 113, 113, .14); color: #fca5a5; border: 1px solid rgba(248, 113, 113, .36); }
+  .chat-note { margin-top: auto; font-family: var(--mono); font-size: 11px; color: #6b7f90; }
+  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .proj-point h4 { font-family: var(--display); font-size: 19px; letter-spacing: -.02em; display: flex; align-items: center; gap: 12px; }
+  .proj-point .ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none; color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+  .proj-point .ic svg { width: 19px; height: 19px; }
+  .proj-point ul { list-style: none; margin-top: 16px; display: grid; gap: 10px; }
+  .proj-point li { position: relative; padding-left: 22px; color: var(--muted); font-size: 15px; }
+  .proj-point li::before { content: ""; position: absolute; left: 3px; top: 10px; width: 7px; height: 7px; border-radius: 2px; background: linear-gradient(135deg, var(--accent), var(--violet)); transform: rotate(45deg); }
+  .proj-point li strong { color: var(--text); font-weight: 600; }
+
   /* ============ SKILLS ============ */
   .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .skill-grid .wide { grid-column: span 2; }
@@ -372,6 +405,9 @@
     .stats { grid-template-columns: repeat(2, 1fr); }
     .skill-grid { grid-template-columns: repeat(2, 1fr); }
     .skill-grid .wide { grid-column: span 2; }
+    .proj-main { grid-template-columns: 1fr; }
+    .chat-pane { border-left: none; border-top: 1px solid var(--border); }
+    .proj-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 760px) {
     nav { left: 12px; right: 12px; width: auto; transform: translateY(-120px); justify-content: space-between; }
@@ -390,6 +426,9 @@
     .tl-track { left: 7px; }
     .job .node { left: -38px; }
     .card { padding: 24px; }
+    .proj-copy { padding: 26px 24px; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .proj-grid { grid-template-columns: 1fr; }
     .marquee::before, .marquee::after { width: 50px; }
   }
   @media (max-width: 480px) {
@@ -440,6 +479,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#certifications">Certs</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -634,11 +674,82 @@
     </div>
   </section>
 
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">04 / projects</div>
+        <h2 data-words>Putting <span class="grad-text">AI</span> to work for security teams.</h2>
+      </div>
+
+      <article class="card proj reveal glow">
+        <div class="proj-main">
+          <div class="proj-copy">
+            <span class="proj-kicker">Personal project · AI + AWS security</span>
+            <h3>AI SOC Triage Assistant</h3>
+            <p class="proj-lead">Security analysts keep asking the platform team the same question: <strong>&ldquo;Is this AWS activity legitimate?&rdquo;</strong> Every answer means digging through weeks of audit logs, internal wiki pages and team knowledge, often while a real incident waits.</p>
+            <p class="proj-lead">This assistant answers inside the AI chat analysts already use. Paste the alert, and it does the digging and replies with a <strong>clear verdict and the evidence behind it</strong>.</p>
+            <div class="flow">
+              <div class="step"><b>Paste</b>An alert, a chat message or a raw audit event</div>
+              <div class="step"><b>Check history</b>30 days of what is normal for that user or role</div>
+              <div class="step"><b>Check context</b>Known networks, owners and platform documentation</div>
+              <div class="step"><b>Answer</b>Expected, not expected or inconclusive, with next steps</div>
+            </div>
+            <div class="tags"><span class="tag">Claude</span><span class="tag">GitHub Copilot</span><span class="tag">AI agent skills</span><span class="tag">AWS CloudTrail</span><span class="tag">Amazon S3</span><span class="tag">Confluence</span></div>
+          </div>
+          <div class="chat-pane" aria-label="Example conversation with the assistant">
+            <div class="term-bar"><i></i><i></i><i></i><span>soc-chat</span></div>
+            <div class="msg q"><span class="who">analyst</span>Storage download from public IP 198.51.100.77 by the data pipeline role at 02:14 UTC. Is this legit?</div>
+            <div class="msg a"><span class="who">assistant</span><span class="verdict">NOT EXPECTED · high confidence</span>
+              <ul>
+                <li>This role normally runs only inside AWS; first use ever from this internet address</li>
+                <li>About 2 GB read from a sensitive bucket within the hour, plus several access-denied attempts</li>
+                <li>Recommended: revoke the role's sessions and raise a security incident</li>
+              </ul>
+            </div>
+            <div class="msg q"><span class="who">analyst</span>And the office IP from earlier?</div>
+            <div class="msg a"><span class="who">assistant</span><span class="verdict" style="background:rgba(45,212,191,.14);color:#5eead4;border-color:rgba(45,212,191,.36)">EXPECTED</span>
+              <ul><li>Known office network, and the same user worked from it on most days last month</li></ul>
+            </div>
+            <p class="chat-note">Illustrative example with sample data</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="proj-grid">
+        <div class="card proj-point reveal tilt">
+          <h4><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>How it helps</h4>
+          <ul>
+            <li><strong>One clear verdict</strong> instead of a long thread, with what was checked and what is still missing</li>
+            <li><strong>Context, not guesswork:</strong> each event is compared with that identity's normal behaviour</li>
+            <li><strong>Gets smarter over time:</strong> patterns the team confirms as normal are remembered, with approval</li>
+          </ul>
+        </div>
+        <div class="card proj-point reveal tilt" style="transition-delay:.08s">
+          <h4><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>How it saves time</h4>
+          <ul>
+            <li><strong>No manual log hunting:</strong> history, network and documentation checks run together</li>
+            <li><strong>Minutes, not a back-and-forth:</strong> analysts get a first answer while the alert is still fresh</li>
+            <li><strong>Fewer escalations:</strong> routine questions close with evidence, so engineers see only the real concerns</li>
+          </ul>
+        </div>
+        <div class="card proj-point reveal tilt" style="transition-delay:.16s">
+          <h4><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Safe by design</h4>
+          <ul>
+            <li><strong>Read-only:</strong> it never changes anything; containment is recommended to a human</li>
+            <li><strong>Nothing stored locally:</strong> logs are read on demand and discarded</li>
+            <li><strong>Untrusted input stays data:</strong> text in logs or wiki pages can't steer the verdict</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ SKILLS ============ -->
   <section id="skills">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="eyebrow">04 / skills</div>
+        <div class="eyebrow">05 / skills</div>
         <h2 data-words>The <span class="grad-text">toolkit.</span></h2>
       </div>
       <div class="skill-grid">
@@ -682,7 +793,7 @@
   <section id="education">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="eyebrow">05 / education</div>
+        <div class="eyebrow">06 / education</div>
       </div>
       <div class="card edu reveal tilt">
         <div class="edu-left">
@@ -697,7 +808,7 @@
   <!-- ============ CONTACT ============ -->
   <div class="wrap" id="contact">
     <div class="card contact glow always reveal">
-      <div class="eyebrow">06 / contact</div>
+      <div class="eyebrow">07 / contact</div>
       <h2 data-words>Let's build something <span class="grad-text">reliable.</span></h2>
       <p>Want to talk platforms, AWS or DevSecOps, or just connect? The fastest way to reach me is email.</p>
       <div class="cta">
@@ -813,7 +924,7 @@
   }
 
   /* ---------- scramble text ---------- */
-  const phrases = ["secure AWS platforms", "multi-account landing zones", "reusable Terraform modules", "Kubernetes on Amazon EKS", "GitOps pipelines", "AI-driven automation"];
+  const phrases = ["secure AWS platforms", "multi-account landing zones", "reusable Terraform modules", "Kubernetes on Amazon EKS", "GitOps pipelines", "AI-driven automation", "AI-assisted security triage"];
   const chars = "!<>-_\\/[]{}—=+*^?#01";
   const scrEl = $("#scramble");
   function scrambleTo(text) {
@@ -960,7 +1071,7 @@
     if (!a) { pill.style.opacity = 0; return; }
     pill.style.opacity = 1; pill.style.left = a.offsetLeft + "px"; pill.style.width = a.offsetWidth + "px";
   }
-  const sections = ["about", "certifications", "experience", "skills", "contact"].map(id => document.getElementById(id));
+  const sections = ["about", "certifications", "experience", "projects", "skills", "contact"].map(id => document.getElementById(id));
 
   /* ---------- scroll: progress, active, timeline ---------- */
   const prog = $("#progress"), tl = $("#timeline"), tlFill = $("#tlFill");
