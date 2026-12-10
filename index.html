@@ -356,6 +356,18 @@
   .verdict { display: inline-block; font-family: var(--mono); font-weight: 700; font-size: 12px; padding: 3px 9px; border-radius: 6px; background: rgba(248, 113, 113, .14); color: #fca5a5; border: 1px solid rgba(248, 113, 113, .36); }
   .chat-note { margin-top: auto; font-family: var(--mono); font-size: 11px; color: #6b7f90; }
   .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .card.proj.next { margin-top: 64px; }
+  .rev-verdict { align-self: flex-start; }
+  .rev-table { display: grid; gap: 8px; }
+  .rev-row { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: start; padding: 11px 13px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
+  .rev-row .lvl { font-family: var(--mono); font-size: 11px; font-weight: 700; text-align: center; padding: 3px 0; border-radius: 6px; }
+  .lvl.h { background: rgba(248, 113, 113, .14); color: #fca5a5; border: 1px solid rgba(248, 113, 113, .36); }
+  .lvl.m { background: rgba(251, 146, 60, .14); color: #fdba74; border: 1px solid rgba(251, 146, 60, .36); }
+  .lvl.l { background: rgba(45, 212, 191, .14); color: #5eead4; border: 1px solid rgba(45, 212, 191, .36); }
+  .rev-row b { display: block; font-weight: 600; color: #e2e8f0; font-size: 13.5px; }
+  .rev-row span.d { color: #aebdcc; font-size: 13px; }
+  .rev-extra { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rev-extra span { font-family: var(--mono); font-size: 11.5px; color: #aebdcc; padding: 5px 10px; border-radius: 8px; border: 1px dashed rgba(255, 255, 255, .16); }
   .proj-point h4 { font-family: var(--display); font-size: 19px; letter-spacing: -.02em; display: flex; align-items: center; gap: 12px; }
   .proj-point .ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none; color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
   .proj-point .ic svg { width: 19px; height: 19px; }
@@ -479,7 +491,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#certifications">Certs</a></li>
     <li><a href="#experience">Experience</a></li>
-    <li><a href="#ideas">Ideas</a></li>
+    <li><a href="#ai-ideas">AI Ideas</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -674,12 +686,12 @@
     </div>
   </section>
 
-  <!-- ============ IDEAS ============ -->
-  <section id="ideas">
+  <!-- ============ AI IDEAS ============ -->
+  <section id="ai-ideas">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="eyebrow">04 / ideas</div>
-        <h2 data-words>Putting <span class="grad-text">AI</span> to work for security teams.</h2>
+        <div class="eyebrow">04 / ai ideas</div>
+        <h2 data-words>Putting <span class="grad-text">AI</span> to work for platform &amp; security teams.</h2>
       </div>
 
       <article class="card proj reveal glow">
@@ -739,6 +751,64 @@
             <li><strong>Read-only:</strong> it never changes anything; containment is recommended to a human</li>
             <li><strong>Nothing stored locally:</strong> logs are read on demand and discarded</li>
             <li><strong>Untrusted input stays data:</strong> text in logs or wiki pages can't steer the verdict</li>
+          </ul>
+        </div>
+      </div>
+
+      <article class="card proj next reveal glow">
+        <div class="proj-main">
+          <div class="proj-copy">
+            <span class="proj-kicker">Idea in progress · AI + Terraform</span>
+            <h3>Terraform Plan Analyst</h3>
+            <p class="proj-lead">Before every infrastructure change, someone has to read a Terraform plan, often hundreds of lines long, and decide whether it is safe. The dangerous lines, like <strong>a database being replaced</strong> or <strong>a firewall opened to the internet</strong>, are easy to miss in the noise.</p>
+            <p class="proj-lead">This assistant reads the plan and returns a <strong>clear review</strong>: every change in a table with a plain-English summary, a high / medium / low rating, and advice on whether to apply.</p>
+            <div class="flow">
+              <div class="step"><b>Paste</b>A plan file or the plan output from a pipeline</div>
+              <div class="step"><b>Check</b>Rules flag data loss, open ports, admin access and more</div>
+              <div class="step"><b>Explain</b>One line per change, plus what else it affects</div>
+              <div class="step"><b>Advise</b>Apply, apply with care, or hold, with what to check first</div>
+            </div>
+            <div class="tags"><span class="tag">Terraform</span><span class="tag">OpenTofu</span><span class="tag">Claude</span><span class="tag">GitHub Copilot</span><span class="tag">AI agent skills</span><span class="tag">Infrastructure as Code</span></div>
+          </div>
+          <div class="chat-pane" aria-label="Example plan review">
+            <div class="term-bar"><i></i><i></i><i></i><span>plan-review</span></div>
+            <span class="verdict rev-verdict">DO NOT APPLY YET · 9 high · 4 medium · 2 low</span>
+            <div class="rev-table">
+              <div class="rev-row"><span class="lvl h">HIGH</span><div><b>Orders database is replaced</b><span class="d">Destroyed and re-created: data loss unless restored from a snapshot</span></div></div>
+              <div class="rev-row"><span class="lvl h">HIGH</span><div><b>Bastion firewall opens SSH to the internet</b><span class="d">Anyone can attempt logins on port 22</span></div></div>
+              <div class="rev-row"><span class="lvl h">HIGH</span><div><b>IAM role is deleted</b><span class="d">A Lambda function still uses it and will stop working</span></div></div>
+              <div class="rev-row"><span class="lvl m">MEDIUM</span><div><b>Web server is resized</b><span class="d">Short restart while the instance stops and starts</span></div></div>
+              <div class="rev-row"><span class="lvl l">LOW</span><div><b>Cost-centre tag added</b><span class="d">No functional change</span></div></div>
+            </div>
+            <div class="rev-extra"><span>◇ interactive dependency map</span><span>◇ reviews saved for later</span></div>
+            <p class="chat-note">Illustrative example with sample data</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="proj-grid">
+        <div class="card proj-point reveal tilt">
+          <h4><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>How it helps</h4>
+          <ul>
+            <li><strong>The risky change stands out:</strong> the most critical items come first, with the reason</li>
+            <li><strong>Plain English:</strong> reviewers and approvers don't need to read plan syntax line by line</li>
+            <li><strong>Blast radius:</strong> shows what else breaks when something is removed or replaced</li>
+          </ul>
+        </div>
+        <div class="card proj-point reveal tilt" style="transition-delay:.08s">
+          <h4><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>How it saves time</h4>
+          <ul>
+            <li><strong>Minutes, not line-by-line reading:</strong> even long plans become a short, sorted table</li>
+            <li><strong>Same checks every time:</strong> consistent rules, whoever is reviewing</li>
+            <li><strong>Ready for change records:</strong> reviews can be saved with an index for later reference</li>
+          </ul>
+        </div>
+        <div class="card proj-point reveal tilt" style="transition-delay:.16s">
+          <h4><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Safe by design</h4>
+          <ul>
+            <li><strong>Never applies:</strong> it only reads the plan; people decide and apply</li>
+            <li><strong>Secrets stay hidden:</strong> sensitive values in the plan are masked</li>
+            <li><strong>Runs locally:</strong> the visual map works offline, nothing is uploaded</li>
           </ul>
         </div>
       </div>
@@ -924,7 +994,7 @@
   }
 
   /* ---------- scramble text ---------- */
-  const phrases = ["secure AWS platforms", "multi-account landing zones", "reusable Terraform modules", "Kubernetes on Amazon EKS", "GitOps pipelines", "AI-driven automation", "AI-assisted security triage"];
+  const phrases = ["secure AWS platforms", "multi-account landing zones", "reusable Terraform modules", "Kubernetes on Amazon EKS", "GitOps pipelines", "AI-driven automation", "AI-assisted security triage", "AI-reviewed Terraform plans"];
   const chars = "!<>-_\\/[]{}—=+*^?#01";
   const scrEl = $("#scramble");
   function scrambleTo(text) {
@@ -1071,7 +1141,7 @@
     if (!a) { pill.style.opacity = 0; return; }
     pill.style.opacity = 1; pill.style.left = a.offsetLeft + "px"; pill.style.width = a.offsetWidth + "px";
   }
-  const sections = ["about", "certifications", "experience", "ideas", "skills", "contact"].map(id => document.getElementById(id));
+  const sections = ["about", "certifications", "experience", "ai-ideas", "skills", "contact"].map(id => document.getElementById(id));
 
   /* ---------- scroll: progress, active, timeline ---------- */
   const prog = $("#progress"), tl = $("#timeline"), tlFill = $("#tlFill");
