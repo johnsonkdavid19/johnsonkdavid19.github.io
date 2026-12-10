@@ -340,6 +340,8 @@
   /* ============ PROJECTS ============ */
   .card.proj { padding: 0; }
   .proj-main { display: grid; grid-template-columns: 1.08fr .92fr; }
+  .proj-main > *, .chat-pane, .pane-views, .pane-view, .idea-slide > * { min-width: 0; }   /* wide children (map, long lines) must not stretch the slide */
+  .pane-tab .ts { display: none; }
   .proj-copy { padding: 38px; }
   .proj-kicker { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); padding: 5px 13px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
   .proj h3 { font-family: var(--display); font-size: clamp(26px, 3vw, 36px); letter-spacing: -.03em; line-height: 1.1; margin-top: 16px; }
@@ -539,8 +541,21 @@
     .proj-copy { padding: 26px 24px; }
     .flow { grid-template-columns: 1fr 1fr; }
     .proj-grid { grid-template-columns: 1fr; }
-    .idea-bar { flex-direction: column; align-items: stretch; }
-    .idea-nav { justify-content: flex-end; }
+    .idea-bar { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 16px; }
+    .idea-nav { justify-content: space-between; }
+    .idea-tab { font-size: 13px; padding: 8px 14px 8px 8px; }
+    .idea-tabs { mask-image: linear-gradient(90deg, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
+    .chat-pane { padding: 22px 16px; }
+    .verdict { white-space: normal; line-height: 1.5; }
+    .pane-tabs { display: flex; width: 100%; }
+    .pane-tab { flex: 1; padding: 7px 6px; font-size: 11.5px; white-space: nowrap; }
+    .pane-tab .tl { display: none; } .pane-tab .ts { display: inline; }
+    .rev-row { grid-template-columns: 64px 1fr; gap: 10px; padding: 10px 11px; }
+    .rev-row b { font-size: 13px; } .rev-row span.d { font-size: 12.5px; }
+    .imp-grid { grid-template-columns: 1fr; }
+    .dep-svg { min-width: 420px; }
+    .dep-hint::after { content: " · swipe the map sideways"; }
+    .proj-copy h3 { font-size: 26px; }
     .marquee::before, .marquee::after { width: 50px; }
   }
   @media (max-width: 480px) {
@@ -560,6 +575,9 @@
     .idea-viewport { height: auto !important; overflow: visible; } .idea-track { display: block; transform: none !important; }
     .idea-slide, .idea-slide .proj-point, .idea-slide .proj-copy > * { opacity: 1 !important; transform: none !important; margin-bottom: 30px; }
     .idea-bar, .idea-progress { display: none; }
+    .stat .bar i { width: var(--w, 100%) !important; transition: none !important; }
+    .card, .job, .idea-slide .proj, .proj-point, .cert, .skill-card { break-inside: avoid; }
+    .hero { min-height: auto !important; }
   }
 </style>
 </head>
@@ -922,8 +940,8 @@
             <div class="term-bar"><i></i><i></i><i></i><span>plan-review</span></div>
             <div class="pane-tabs" role="tablist" aria-label="Example output">
               <button class="pane-tab on" role="tab" aria-selected="true" data-view="review">Review</button>
-              <button class="pane-tab" role="tab" aria-selected="false" data-view="impact">Impact areas</button>
-              <button class="pane-tab" role="tab" aria-selected="false" data-view="map">Dependency map</button>
+              <button class="pane-tab" role="tab" aria-selected="false" data-view="impact"><span class="tl">Impact areas</span><span class="ts">Impact</span></button>
+              <button class="pane-tab" role="tab" aria-selected="false" data-view="map"><span class="tl">Dependency map</span><span class="ts">Map</span></button>
             </div>
             <div class="pane-views">
               <div class="pane-view on" data-view="review">
@@ -1199,6 +1217,8 @@
     loader.addEventListener("click", () => { clearInterval(iv); start(); });
   }
 
+  let printing = false;     // set while the page is printed / saved as PDF: animations show their final state
+
   /* ---------- scramble text ---------- */
   const phrases = ["secure AWS platforms", "multi-account landing zones", "reusable Terraform modules", "Kubernetes on Amazon EKS", "GitOps pipelines", "AI-driven automation", "AI-assisted security triage", "AI-reviewed Terraform plans"];
   const chars = "!<>-_\\/[]{}—=+*^?#01";
@@ -1209,6 +1229,7 @@
       for (let i = 0; i < len; i++) { const s = Math.floor(Math.random() * 20), e = s + Math.floor(Math.random() * 20); q.push({ from: old[i] || "", to: text[i] || "", s, e }); }
       let f = 0;
       (function upd() {
+        if (printing) { scrEl.textContent = phrases[0]; return res(); }
         let out = "", done = 0;
         q.forEach(o => {
           if (f >= o.e) { done++; out += o.to; }
@@ -1223,7 +1244,7 @@
   function runScramble() {
     if (reduce) return;
     let i = 0;
-    (async function loop() { i = (i + 1) % phrases.length; await scrambleTo(phrases[i]); setTimeout(loop, 2200); })();
+    (async function loop() { if (!printing) { i = (i + 1) % phrases.length; await scrambleTo(phrases[i]); } setTimeout(loop, 2200); })();
   }
 
   /* ---------- reveal on scroll ---------- */
@@ -1245,16 +1266,15 @@
     const dur = 1800, t0 = performance.now();
     (function step(t) {
       const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      if (el.dataset.final) return;
       el.textContent = (target * e).toFixed(dec) + (k === 1 ? suf : "");
       if (k < 1) requestAnimationFrame(step);
     })(t0);
   }
 
   /* ---------- terminal typing ---------- */
-  let typed = false;
-  function typeTerm() {
-    if (typed) return; typed = true;
-    const lines = [
+  let typed = false, termFull = false;
+  const lines = [
       [["t-p","$ "],["t-c","whoami"]],
       [["t-o","johnson-k-david · Senior DevOps / Platform Engineer"]],
       [["t-p","$ "],["t-c","aws sts get-caller-identity --query Experience"]],
@@ -1267,15 +1287,20 @@
       [["t-v","No changes. "],["t-o","Infrastructure is secure, compliant and up to date."]],
       [["t-p","$ "]]
     ];
+  function fillTerm() {           // whole transcript at once (reduced motion, printing)
+    termFull = true; typed = true;
+    const term = $("#term"); term.textContent = "";
+    const caret = document.createElement("span"); caret.className = "caret"; term.appendChild(caret);
+    lines.forEach((ln, i) => { ln.forEach(([c, t]) => { const s = document.createElement("span"); s.className = c; s.textContent = t; term.insertBefore(s, caret); }); if (i < lines.length - 1) term.insertBefore(document.createTextNode("\n"), caret); });
+  }
+  function typeTerm() {
+    if (typed) return; typed = true;
+    if (reduce) return fillTerm();
     const term = $("#term");
     const caret = document.createElement("span"); caret.className = "caret"; term.appendChild(caret);
-    if (reduce) {
-      lines.forEach((ln, i) => { ln.forEach(([c, t]) => { const s = document.createElement("span"); s.className = c; s.textContent = t; term.insertBefore(s, caret); }); if (i < lines.length - 1) term.insertBefore(document.createTextNode("\n"), caret); });
-      return;
-    }
     let li = 0, si = 0, ci = 0, span = null;
     (function tick() {
-      if (li >= lines.length) return;
+      if (termFull || li >= lines.length) return;
       const seg = lines[li][si], isCmd = seg[0] === "t-c";
       if (!span) { span = document.createElement("span"); span.className = seg[0]; term.insertBefore(span, caret); }
       if (isCmd) span.textContent += seg[1][ci++]; else { span.textContent = seg[1]; ci = seg[1].length; }
@@ -1290,6 +1315,17 @@
       setTimeout(tick, isCmd ? 35 + Math.random() * 45 : 40);
     })();
   }
+
+  /* ---------- print / save as PDF: show everything in its final state ---------- */
+  addEventListener("beforeprint", () => {
+    printing = true;
+    scrEl.textContent = phrases[0];
+    $$("[data-count]").forEach(el => { el.dataset.final = el.dataset.done = 1;
+      el.textContent = parseFloat(el.dataset.count).toFixed(+(el.dataset.dec || 0)) + (el.dataset.suffix || ""); });
+    if (!termFull) fillTerm();
+    $$(".reveal").forEach(el => el.classList.add("in"));
+  });
+  addEventListener("afterprint", () => { printing = false; });
 
   /* ---------- spotlight + tilt ---------- */
   document.addEventListener("pointermove", e => {
@@ -1455,7 +1491,8 @@
     if (e.key === "ArrowLeft") { go(i - 1, e.target.classList.contains("idea-tab")); e.preventDefault(); }
   });
   let x0 = null, y0 = null;
-  vp.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  vp.addEventListener("touchstart", e => { if (e.target.closest(".dep-scroll")) { x0 = null; return; }   // the map scrolls sideways itself
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   vp.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
   if ("ResizeObserver" in window) new ResizeObserver(fit).observe(track); else addEventListener("resize", fit);
