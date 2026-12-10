@@ -389,7 +389,18 @@
   .pane-tab.on { color: #04141a; background: linear-gradient(135deg, #2dd4bf, #38bdf8); }
   .pane-views { display: grid; }
   .pane-view { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 14px; transition: opacity .45s var(--ease), transform .45s var(--ease), visibility .45s; }
-  .pane-view[data-view="map"] { justify-content: center; }
+  .pane-view[data-view="map"], .pane-view[data-view="impact"] { justify-content: center; }
+  .imp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .imp { padding: 13px 14px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .09); border-top: 2px solid var(--a); opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .5s var(--ease), border-color .3s; }
+  .imp:hover { border-color: color-mix(in srgb, var(--a) 55%, transparent); border-top-color: var(--a); }
+  .idea-slide.active .pane-view.on .imp { opacity: 1; transform: none; }
+  .idea-slide.active .pane-view.on .imp:nth-child(2) { transition-delay: .08s; } .idea-slide.active .pane-view.on .imp:nth-child(3) { transition-delay: .16s; } .idea-slide.active .pane-view.on .imp:nth-child(4) { transition-delay: .24s; }
+  .imp-h { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #e2e8f0; font-size: 14px; margin-bottom: 8px; }
+  .imp-i { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; background: color-mix(in srgb, var(--a) 16%, transparent); }
+  .imp-h b { margin-left: auto; font: 700 11px var(--mono); color: var(--a); border: 1px solid color-mix(in srgb, var(--a) 40%, transparent); border-radius: 999px; padding: 1px 8px; }
+  .imp p { display: flex; gap: 8px; font-size: 12.5px; color: #aebdcc; line-height: 1.45; margin-top: 5px; }
+  .imp p i { font-style: normal; font-weight: 700; flex: none; width: 14px; text-align: center; }
+  .imp i.up { color: #fbbf24; } .imp i.bad { color: #f87171; } .imp i.warn { color: #fb923c; }
   .pane-view:not(.on) { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }
   .dep-legend { display: flex; flex-wrap: wrap; gap: 12px; font: 500 11px var(--mono); color: #8aa0b3; }
   .dep-legend .k::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; border: 1.5px solid; vertical-align: -1px; }
@@ -898,7 +909,7 @@
             <span class="proj-kicker">Idea in progress · AI + Terraform</span>
             <h3>Terraform Plan Analyst</h3>
             <p class="proj-lead">Before every infrastructure change, someone has to read a Terraform plan, often hundreds of lines long, and decide whether it is safe. The dangerous lines, like <strong>a database being replaced</strong> or <strong>a firewall opened to the internet</strong>, are easy to miss in the noise.</p>
-            <p class="proj-lead">This assistant reads the plan and returns a <strong>clear review</strong>: every change in a table with a plain-English summary, a high / medium / low rating, and advice on whether to apply.</p>
+            <p class="proj-lead">This assistant reads the plan and returns a <strong>clear review</strong>: every change in a table with a plain-English summary, a high / medium / low rating, and advice on whether to apply. A second view tags what each change does to <strong>cost, encryption, security and networking</strong>.</p>
             <div class="flow">
               <div class="step"><b>Paste</b>A plan file or the plan output from a pipeline</div>
               <div class="step"><b>Check</b>Rules flag data loss, open ports, admin access and more</div>
@@ -911,6 +922,7 @@
             <div class="term-bar"><i></i><i></i><i></i><span>plan-review</span></div>
             <div class="pane-tabs" role="tablist" aria-label="Example output">
               <button class="pane-tab on" role="tab" aria-selected="true" data-view="review">Review</button>
+              <button class="pane-tab" role="tab" aria-selected="false" data-view="impact">Impact areas</button>
               <button class="pane-tab" role="tab" aria-selected="false" data-view="map">Dependency map</button>
             </div>
             <div class="pane-views">
@@ -924,6 +936,19 @@
               <div class="rev-row"><span class="lvl l">LOW</span><div><b>Cost-centre tag added</b><span class="d">No functional change</span></div></div>
             </div>
             <div class="rev-extra"><span>◇ reviews saved for later</span></div>
+              </div>
+              <div class="pane-view" data-view="impact" aria-hidden="true">
+                <div class="imp-grid">
+                  <div class="imp" style="--a:#fbbf24"><div class="imp-h"><span class="imp-i">💰</span>Cost<b>2</b></div>
+                    <p><i class="up">⬆</i>Web server resized t3.medium → t3.large</p><p><i class="up">⬆</i>New NAT gateway: fixed hourly charge</p></div>
+                  <div class="imp" style="--a:#a78bfa"><div class="imp-h"><span class="imp-i">🔐</span>Encryption<b>2</b></div>
+                    <p><i class="bad">✖</i>KMS key deleted: its data becomes unreadable</p><p><i class="warn">⚠</i>New volume not encrypted at rest</p></div>
+                  <div class="imp" style="--a:#f87171"><div class="imp-h"><span class="imp-i">🛡️</span>Security<b>2</b></div>
+                    <p><i class="bad">⚠</i>SSH open to the whole internet</p><p><i class="bad">✖</i>IAM role deleted while still in use</p></div>
+                  <div class="imp" style="--a:#38bdf8"><div class="imp-h"><span class="imp-i">🌐</span>Networking<b>2</b></div>
+                    <p><i class="bad">⚠</i>Port 22 open to 0.0.0.0/0</p><p><i class="warn">↔</i>Private route table changes</p></div>
+                </div>
+                <p class="dep-hint">Cost shows direction only, never invented prices</p>
               </div>
               <div class="pane-view" data-view="map" aria-hidden="true">
                 <div class="dep-legend"><span class="k h">high</span><span class="k m">medium</span><span class="k l">low</span><span class="k c">unchanged</span></div>
@@ -963,6 +988,7 @@
           <ul>
             <li><strong>The risky change stands out:</strong> the most critical items come first, with the reason</li>
             <li><strong>Plain English:</strong> reviewers and approvers don't need to read plan syntax line by line</li>
+            <li><strong>Impact at a glance:</strong> cost, encryption, security and networking changes tagged in their own table</li>
             <li><strong>Blast radius:</strong> shows what else breaks when something is removed or replaced</li>
           </ul>
         </div>
